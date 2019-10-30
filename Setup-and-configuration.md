@@ -6,10 +6,8 @@ Example Provider:
 <?php
 use Hybrid\Tools\ServiceProvider;
 use Rootstrap\Rootstrap;
-use Rootstrap\Devices\Devices as RootstrapDevices;
-use Rootstrap\Devices\Manager as RootstrapDevicesManager;
-use Rootstrap\Screens\Screens as RootstrapScreens;
-use Rootstrap\Screens\Manager as RootstrapScreensManager;
+use Rootstrap\Devices\Manager as RootstrapDevices;
+use Rootstrap\Screens\Manager as RootstrapScreens;
 
 /**
  * Rootstrap service provider.
@@ -31,25 +29,22 @@ class RootstrapProvider extends ServiceProvider {
         /**
          * Rootstrap Core
          */
-        $this->app->singleton( 'rootstrap', Rootstrap::class );
+        $this->app->singleton( 'rootstrap', 
+            new Rootstrap() 
+        );
 
         /**
          * Devices Manager
          */
         $this->app->singleton( 'rootstrap/devices',
-            new RootstrapDevicesManager(
-                // devices instance
-                new RootstrapDevices()
-            )
+            new RootstrapDevices()
         );  
  
         /**
          * Screens Manager
          */
         $this->app->singleton( 'rootstrap/screens',
-            new RootstrapScreensManager(
-                // Screens instance
-                new RootstrapScreens(),
+            new RootstrapScreens(
                 // Devices collection
                 $this->app->resolve('rootstrap/devices')->collection()
             )
@@ -72,10 +67,7 @@ class RootstrapProvider extends ServiceProvider {
 
 ```
 
-The Roostrap\Screens\Manager class accepts two arguments upon instantiation:
-
-1) A Screens Collection - this can be instantiated when creating the Screens Manager, or can be done so earlier and pre-configured if needed. 
-2) A Devices Collection to build screens from. 
+The Roostrap\Screens\Manager class accepts a Devices Collection to build screens from. 
 
 Screens are generated for every possible combination of devices, and assigned plain English designations. 
 
