@@ -83,8 +83,8 @@ For example, with the default devices of "mobile", "tablet" and "desktop", the f
 
 * mobile
 * tablet
-* tablet-and-up
 * tablet-and-under
+* tablet-and-up
 * desktop
 
 Each screen will have corresponding "min" and "max" values. A Collection of screens can be accessed with the Rootstrap\Screens\Manager::collection() method. This can be then used in the creation of a Rootstrap\Styles Collection. 
