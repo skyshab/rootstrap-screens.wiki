@@ -61,7 +61,6 @@ class RootstrapProvider extends ServiceProvider {
     public function boot() {
         $this->app->resolve('rootstrap')->boot();
         $this->app->resolve('rootstrap/devices')->boot();
-        $this->app->resolve('rootstrap/screens')->boot();
     }
 }
 
