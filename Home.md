@@ -1,1 +1,1 @@
-hey
+Rootstrap is a collection of modules for use in a project using the Hybrid Core library. Rootstrap Screens is a module for managing responsive breakpoints used in the customize preview and on the front end of a theme or plugin.
